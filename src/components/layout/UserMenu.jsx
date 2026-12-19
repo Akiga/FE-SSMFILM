@@ -32,9 +32,11 @@ export default function UserMenu() {
 
     document.addEventListener("mousedown", handleClickOutside);
     window.addEventListener("storage", handleStorage);
+    window.addEventListener("auth-changed", handleStorage);
     return () => {
       document.removeEventListener("mousedown", handleClickOutside);
       window.removeEventListener("storage", handleStorage);
+      window.removeEventListener("auth-changed", handleStorage);
     };
   }, []);
 

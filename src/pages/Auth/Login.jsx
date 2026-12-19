@@ -34,6 +34,7 @@ export default function Login() {
 
       localStorage.setItem("token", res.data.token);
       localStorage.setItem("user", JSON.stringify(res.data.user));
+      window.dispatchEvent(new Event("auth-changed"));
 
       toast.success("Đăng nhập thành công!");
       navigate("/");

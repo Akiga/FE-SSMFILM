@@ -54,6 +54,7 @@ export default function AccountSidebar() {
   const handleLogout = () => {
     localStorage.removeItem("token");
     localStorage.removeItem("user");
+    window.dispatchEvent(new Event("auth-changed"));
     toast.success("Đăng xuất thành công!");
     navigate("/");
   };

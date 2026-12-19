@@ -1,4 +1,3 @@
-import axios from "axios";
 import API from "./api";
 
 export const getFavorites = async () => {
@@ -17,6 +16,8 @@ export const removeFavorite = async (slug) => {
 };
 
 export const checkFavorite = async (slug) => {
-  const res = await API.get(`/favorites/check/${slug}`);
+  const res = await API.get(`/favorites/check/${slug}`, {
+    skipAuthRedirect: true,
+  });
   return res.data;
 };
