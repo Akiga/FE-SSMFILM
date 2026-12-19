@@ -1,88 +1,67 @@
 import { FaFacebook, FaEnvelope } from "react-icons/fa";
 import { Link } from "react-router-dom";
+import Logo from "../../../components/common/Logo";
 
 function Footer() {
   return (
-    <footer className="bg-slate-950 border-t border-slate-800 mt-20">
-      <div className="max-w-7xl mx-auto px-6 py-12 grid grid-cols-1 md:grid-cols-3 gap-10">
-        {/* Logo + Giới thiệu */}
-        <div>
-          <h2 className="text-2xl font-bold text-blue-400">
-            SSM-Phim
-          </h2>
-
-          <p className="mt-4 text-slate-400 leading-7">
-            Xem phim chất lượng cao với giao diện hiện đại, cập nhật liên tục
-            những bộ phim mới nhất cùng trải nghiệm xem mượt mà.
+    <footer className="mt-20 border-t border-white/[0.08] bg-[#050507]">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-6 py-14 md:grid-cols-12">
+        {/* Brand */}
+        <div className="md:col-span-5">
+          <Logo />
+          <p className="mt-4 max-w-sm text-sm leading-7 text-neutral-400">
+            Trải nghiệm điện ảnh trực tuyến chất lượng cao. Cập nhật liên tục
+            phim lẻ, phim bộ, anime và TV shows mới nhất mỗi ngày.
           </p>
         </div>
 
-        {/* Liên kết */}
-        <div>
-          <h3 className="text-lg font-semibold text-white mb-4">
-            Liên kết
+        {/* Links */}
+        <div className="md:col-span-3">
+          <h3 className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-cinema-gold">
+            Khám phá
           </h3>
-
-          <ul className="space-y-3">
+          <ul className="space-y-2.5 text-sm">
             <li>
-              <Link
-                to="/"
-                className="text-slate-400 hover:text-blue-400 transition"
-              >
+              <Link to="/" className="text-neutral-400 transition hover:text-white">
                 Trang chủ
               </Link>
             </li>
-
             <li>
-              <Link
-                to="/movies"
-                className="text-slate-400 hover:text-blue-400 transition"
-              >
+              <Link to="/list/phim-le" className="text-neutral-400 transition hover:text-white">
                 Phim lẻ
               </Link>
             </li>
-
             <li>
-              <Link
-                to="/series"
-                className="text-slate-400 hover:text-blue-400 transition"
-              >
+              <Link to="/list/phim-bo" className="text-neutral-400 transition hover:text-white">
                 Phim bộ
               </Link>
             </li>
-
             <li>
-              <Link
-                to="/genres"
-                className="text-slate-400 hover:text-blue-400 transition"
-              >
-                Thể loại
+              <Link to="/list/hoat-hinh" className="text-neutral-400 transition hover:text-white">
+                Hoạt hình
               </Link>
             </li>
-
             <li>
-              <Link
-                to="/contact"
-                className="text-slate-400 hover:text-blue-400 transition"
-              >
-                Liên hệ
+              <Link to="/list/tv-shows" className="text-neutral-400 transition hover:text-white">
+                TV Shows
               </Link>
             </li>
           </ul>
         </div>
 
-        {/* Liên hệ */}
-        <div>
-          <h3 className="text-lg font-semibold text-white mb-4">
+        {/* Contact */}
+        <div className="md:col-span-4">
+          <h3 className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-cinema-gold">
             Liên hệ
           </h3>
-
-          <div className="space-y-4">
+          <div className="space-y-3.5 text-sm">
             <a
               href="mailto:manhhuynh1709@gmail.com"
-              className="flex items-center gap-3 text-slate-400 hover:text-blue-400 transition"
+              className="flex items-center gap-3 text-neutral-400 transition hover:text-white"
             >
-              <FaEnvelope />
+              <span className="flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-white/[0.04]">
+                <FaEnvelope size={13} />
+              </span>
               <span>manhhuynh1709@gmail.com</span>
             </a>
 
@@ -90,25 +69,22 @@ function Footer() {
               href="https://facebook.com/huynhtan.manh.140"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-3 text-slate-400 hover:text-blue-400 transition"
+              className="flex items-center gap-3 text-neutral-400 transition hover:text-white"
             >
-              <FaFacebook />
+              <span className="flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-white/[0.04]">
+                <FaFacebook size={13} />
+              </span>
               <span>Huỳnh Tấn Mạnh</span>
             </a>
           </div>
         </div>
       </div>
 
-      {/* Bottom */}
-      <div className="border-t border-slate-800">
-        <div className="max-w-7xl mx-auto px-6 py-5 flex flex-col md:flex-row items-center justify-between">
-          <p className="text-slate-500 text-sm">
-            © 2026 SSM-Phim. All rights reserved.
-          </p>
-
-          <p className="text-slate-500 text-sm mt-2 md:mt-0">
-            Dữ liệu được cung cấp từ nguồn công khai.
-          </p>
+      {/* Bottom bar */}
+      <div className="border-t border-white/[0.06]">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-6 py-5 text-xs text-neutral-500 sm:flex-row">
+          <p>© 2026 SSM Phim. All rights reserved.</p>
+          <p>Dữ liệu được tổng hợp từ nguồn công khai.</p>
         </div>
       </div>
     </footer>

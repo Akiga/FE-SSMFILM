@@ -1,12 +1,10 @@
 function SkeletonMovieCard() {
   return (
-    <div className="overflow-hidden rounded-xl bg-slate-900 border border-slate-800">
-      <div className="aspect-[2/3] bg-slate-800 animate-pulse" />
-
-      <div className="p-4">
-        <div className="h-4 rounded bg-slate-800 animate-pulse mb-3" />
-
-        <div className="w-1/2 h-3 rounded bg-slate-800 animate-pulse" />
+    <div className="flex flex-col">
+      <div className="skeleton aspect-[2/3] w-full rounded-xl border border-white/[0.06]" />
+      <div className="mt-2.5 space-y-1.5 px-0.5">
+        <div className="skeleton h-4 w-4/5 rounded-md" />
+        <div className="skeleton h-3 w-1/2 rounded-md" />
       </div>
     </div>
   );

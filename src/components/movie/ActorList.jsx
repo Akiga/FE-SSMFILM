@@ -1,45 +1,34 @@
-import { User } from "lucide-react";
+import { Users } from "lucide-react";
 
 function ActorList({ actors }) {
-  if (!actors || actors.length === 0) return null;
+  const validActors = (actors || []).filter(
+    (name) => typeof name === "string" && name.trim().length > 0
+  );
+
+  if (validActors.length === 0) return null;
 
   return (
-    <div className="rounded-2xl bg-slate-900 border border-slate-800 p-6">
-
-      <h2 className="text-2xl font-bold mb-6">
-        Diễn viên
-      </h2>
-
-      <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6">
-
-        {actors.map((actor, index) => (
-
-          <div
-            key={index}
-            className="group text-center"
-          >
-
-            <div className="w-24 h-24 mx-auto rounded-full bg-slate-800 flex items-center justify-center group-hover:bg-cyan-500 transition">
-
-              <User
-                size={40}
-                className="text-slate-300 group-hover:text-black"
-              />
-
-            </div>
-
-            <h3 className="mt-4 font-semibold text-white group-hover:text-cyan-400 transition">
-
-              {actor}
-
-            </h3>
-
-          </div>
-
-        ))}
-
+    <div className="rounded-2xl border border-white/[0.08] bg-[#0e0f14]/90 p-6">
+      <div className="mb-6 flex items-center gap-3 border-b border-white/[0.06] pb-4">
+        <Users className="text-cinema-gold" size={20} />
+        <h2 className="font-display text-xl font-bold text-white">
+          Diễn viên
+        </h2>
       </div>
 
+      <div className="flex flex-wrap gap-2.5">
+        {validActors.map((actor, index) => (
+          <div
+            key={`${actor}-${index}`}
+            className="inline-flex items-center gap-2.5 rounded-full border border-white/[0.08] bg-[#151822] py-1.5 pl-1.5 pr-4 transition hover:border-cinema-gold/40"
+          >
+            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-cinema-gold/15 text-xs font-bold text-cinema-gold">
+              {actor.trim().charAt(0).toUpperCase()}
+            </span>
+            <span className="text-sm text-neutral-200">{actor}</span>
+          </div>
+        ))}
+      </div>
     </div>
   );
 }

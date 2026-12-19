@@ -1,33 +1,145 @@
 @import "tailwindcss";
 
+@theme {
+  --font-sans: "Be Vietnam Pro", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Be Vietnam Pro", ui-sans-serif, system-ui, sans-serif;
+
+  /* Cinema dark obsidian palette */
+  --color-cinema-bg: #070709;
+  --color-cinema-surface: #0e0f14;
+  --color-cinema-card: #13151d;
+  --color-cinema-elevated: #1b1e28;
+  --color-cinema-border: rgba(255, 255, 255, 0.08);
+
+  /* Prestige accents */
+  --color-cinema-gold: #e5b95c;
+  --color-cinema-gold-bright: #f4d27a;
+  --color-cinema-crimson: #e11d48;
+  --color-cinema-crimson-bright: #f43f5e;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-cinema-bg);
+    scrollbar-color: rgba(255, 255, 255, 0.18) #070709;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    color: #f4f4f6;
+    background-color: var(--color-cinema-bg);
+    background-image:
+      radial-gradient(70rem 42rem at 12% -10%, rgba(229, 185, 92, 0.08), transparent 60%),
+      radial-gradient(56rem 38rem at 92% 0%, rgba(225, 29, 72, 0.07), transparent 58%),
+      radial-gradient(60rem 40rem at 50% 110%, rgba(255, 255, 255, 0.03), transparent 65%);
+    background-attachment: fixed;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Subtle cinematic film grain overlay */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 60;
+    opacity: 0.028;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  ::selection {
+    background: var(--color-cinema-gold);
+    color: #070709;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-cinema-gold);
+    outline-offset: 2px;
+  }
+
+  button:not(:disabled),
+  a {
+    cursor: pointer;
+  }
+}
+
+/* Smooth fade reveal */
 @keyframes fadeIn {
-    from {
-        opacity: 0;
-        transform: translateY(30px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
-
 .animate-fadeIn {
-    animation: fadeIn .8s ease;
+  animation: fadeIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+/* Staggered card entrance */
+@keyframes cardIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.card-in {
+  animation: cardIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(min(var(--i, 0), 11) * 40ms);
+}
+
+/* Hero slide progress bar */
+@keyframes heroProgress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+.hero-progress {
+  transform-origin: left;
+  animation: heroProgress 7s linear both;
+}
+
+/* Subtle Ken Burns zoom on hero backdrop */
+@keyframes kenBurns {
+  from {
+    transform: scale(1.06);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+.animate-ken-burns {
+  animation: kenBurns 8s ease-out both;
+}
+
+/* Shimmer skeleton */
 @keyframes shimmer {
   100% {
     transform: translateX(100%);
   }
 }
-
 .skeleton {
   position: relative;
   overflow: hidden;
-  background: #1e293b;
+  background: var(--color-cinema-card);
 }
-
 .skeleton::after {
   content: "";
   position: absolute;
@@ -36,8 +148,33 @@
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(255,255,255,0.08),
+    rgba(255, 255, 255, 0.06),
     transparent
   );
-  animation: shimmer 1.4s infinite;
+  animation: shimmer 1.6s infinite;
+}
+
+/* Scrollbar styling for webkit */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #070709;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(229, 185, 92, 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

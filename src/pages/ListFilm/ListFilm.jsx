@@ -1,26 +1,24 @@
 import { useEffect, useState } from "react";
+import { Film } from "lucide-react";
 
-import FilterBar from "../../components/common/FilterBar";
 import MovieCard from "../../components/movie/MovieCard";
 import Pagination from "../../components/common/Pagination";
+import SkeletonMovieCard from "../../components/skeleton/SkeletonMovieCard";
 import { getList } from "../../services/movieService";
-import SearchSkeleton from "../../components/skeleton/DetailSkeleton";
-
 
 function ListMovie() {
   const [movies, setMovies] = useState([]);
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPage, setTotalPage] = useState(1);
-
   const [loading, setLoading] = useState(true);
+
   useEffect(() => {
     const fetchMovies = async () => {
       try {
         setLoading(true);
         const data = await getList(currentPage);
-
-        setMovies(data.movies.items);
-        setTotalPage(data.totalPage);
+        setMovies(data.movies?.items || []);
+        setTotalPage(data.totalPage || 1);
       } catch (error) {
         console.error(error);
       } finally {
@@ -33,35 +31,45 @@ function ListMovie() {
   }, [currentPage]);
 
   return (
-    <div className="max-w-7xl mx-auto px-6 py-10">
-
-      <div className="mb-8">
-        <h1 className="text-3xl font-bold text-white">
-          Danh sách phim
-        </h1>
-        <div className="mt-2 h-1 w-20 rounded bg-blue-500"></div>
+    <div className="mx-auto max-w-7xl px-6 pb-14 pt-24 lg:pt-28">
+      <div className="mb-8 flex items-center gap-3 border-b border-white/[0.06] pb-4">
+        <span className="h-7 w-[3px] rounded-full bg-cinema-gold" />
+        <div>
+          <h1 className="font-display text-2xl font-bold text-white sm:text-3xl">
+            Danh sách phim
+          </h1>
+          <p className="mt-0.5 text-xs text-neutral-500">
+            Kho phim cập nhật mới nhất mỗi ngày
+          </p>
+        </div>
       </div>
 
       {loading ? (
-        <SearchSkeleton />
+        <div className="grid grid-cols-2 gap-x-4 gap-y-7 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
+          {Array.from({ length: 12 }).map((_, i) => (
+            <SkeletonMovieCard key={i} />
+          ))}
+        </div>
       ) : movies.length === 0 ? (
-        <p className="text-center text-gray-500">No movies found.</p>
-      ) : null}
+        <div className="flex flex-col items-center justify-center py-24 text-center">
+          <Film size={40} className="mb-3 text-neutral-600" />
+          <p className="text-neutral-400">Không tìm thấy phim nào.</p>
+        </div>
+      ) : (
+        <>
+          <div className="grid grid-cols-2 gap-x-4 gap-y-7 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
+            {movies.map((movie, i) => (
+              <MovieCard key={movie._id || movie.slug} movie={movie} index={i} />
+            ))}
+          </div>
 
-      <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6">
-        {movies.map((movie) => (
-          <MovieCard
-            key={movie._id}
-            movie={movie}
+          <Pagination
+            currentPage={currentPage}
+            totalPage={totalPage}
+            onPageChange={setCurrentPage}
           />
-        ))}
-      </div>
-
-      <Pagination
-        currentPage={currentPage}
-        totalPage={totalPage}
-        onPageChange={setCurrentPage}
-      />
+        </>
+      )}
     </div>
   );
 }

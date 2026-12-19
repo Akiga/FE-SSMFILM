@@ -1,112 +1,115 @@
-import {useEffect, useState} from "react";
-import {getHome} from "../../services/movieService";
+import { useEffect, useState } from "react";
+import { Film, Tv, Sparkles, Clapperboard } from "lucide-react";
+import { getHome } from "../../services/movieService";
 
 import HeroBanner from "../../components/movie/HeroBanner";
 import TopicCard from "../../components/movie/TopicCard";
 import MovieSection from "../../components/movie/MovieSection";
-import SearchBar from "../../components/common/SearchBar";
 
 const topics = [
   {
     title: "Phim lẻ",
-    to: "/list/phim-le"
+    subtitle: "Điện ảnh đặc sắc",
+    to: "/list/phim-le",
+    icon: Film,
+    tone: "#e5b95c",
   },
   {
     title: "Phim bộ",
-    to: "/list/phim-bo"
+    subtitle: "Series dài tập",
+    to: "/list/phim-bo",
+    icon: Tv,
+    tone: "#f43f5e",
   },
   {
-    title: "Anime",
-    to: "/list/hoat-hinh"
+    title: "Hoạt hình",
+    subtitle: "Anime & 3D",
+    to: "/list/hoat-hinh",
+    icon: Sparkles,
+    tone: "#93c5fd",
   },
   {
-    title: "Chiếu rạp",
-    to: "/list"
-  }
+    title: "TV Shows",
+    subtitle: "Giải trí tổng hợp",
+    to: "/list/tv-shows",
+    icon: Clapperboard,
+    tone: "#a7f3d0",
+  },
 ];
 
-function Home(){
-    const [movies, setMovies] = useState(null);
-    const [phimLe, setPhimLe] = useState([]);
-    const [phimBo, setPhimBo] = useState([]);
-    const [hoatHinh, setHoatHinh] = useState([]);
-    const [tvShows, setTvShows] = useState([]);
+function Home() {
+  const [movies, setMovies] = useState(null);
+  const [phimLe, setPhimLe] = useState([]);
+  const [phimBo, setPhimBo] = useState([]);
+  const [hoatHinh, setHoatHinh] = useState([]);
+  const [tvShows, setTvShows] = useState([]);
+  const [loading, setLoading] = useState(true);
 
-    const [loading, setLoading] = useState(true);
+  useEffect(() => {
+    const fetchHomeData = async () => {
+      try {
+        const data = await getHome();
+        setMovies(data.movies);
+        setPhimLe(data.phimLe);
+        setPhimBo(data.phimBo);
+        setHoatHinh(data.hoatHinh);
+        setTvShows(data.tvShows);
+      } catch (error) {
+        console.error("Error fetching home data:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchHomeData();
+  }, []);
 
-    
+  const latestItems = movies?.items || [];
 
-    useEffect(() => {
-        const fetchHomeData = async () => {
-            try {
-                const data = await getHome();
-
-                setMovies(data.movies);
-                setPhimLe(data.phimLe);
-                setPhimBo(data.phimBo);
-                setHoatHinh(data.hoatHinh);
-                setTvShows(data.tvShows);
-            } catch (error) {
-                console.error("Error fetching home data:", error);
-            } finally {
-                setLoading(false);
-            }
-        };
-        fetchHomeData();
-    }, []);
-
-    return (
+  return (
     <>
-        <HeroBanner />
-        
-        <section className="max-w-7xl mx-auto px-6 py-12">
-            <h2 className="text-3xl font-bold text-white mb-8">
-                Chủ đề nổi bật
-            </h2>
+      <HeroBanner featuredMovies={latestItems} />
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                {topics.map((topic) => (
-                    <TopicCard key={topic.title} topic={topic} />
-                ))}
-            </div>
-        </section>
+      <section className="relative z-10 mx-auto max-w-7xl px-6 pb-2 pt-4">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {topics.map((topic) => (
+            <TopicCard key={topic.title} topic={topic} />
+          ))}
+        </div>
+      </section>
 
-        <MovieSection
-            title="Phim mới cập nhật"
-            movies={movies?.items.slice(0, 12)}
-            link="/list"
-            loading={loading}
-        />
-
-        <MovieSection
-            title="Phim lẻ mới cập nhật"
-            movies={phimLe?.data?.items}
-            link="/list/phim-le"
-            loading={loading}
-        />
-
-        <MovieSection
-            title="Phim bộ mới cập nhật"
-            movies={phimBo?.data?.items}
-            link="/list/phim-bo"
-            loading={loading}
-        />
-
-        <MovieSection
-            title="Hoạt hình mới cập nhật"
-            movies={hoatHinh?.data?.items}
-            link="/list/hoat-hinh"
-            loading={loading}
-        />
-
-        <MovieSection
-            title="TV Shows mới cập nhật"
-            movies={tvShows?.data?.items}
-            link="/list/tv-shows"
-            loading={loading}
-        />
+      <MovieSection
+        title="Phim mới cập nhật"
+        subtitle="Tuyển chọn những tác phẩm vừa ra mắt"
+        movies={latestItems.slice(0, 12)}
+        link="/list"
+        loading={loading}
+      />
+      <MovieSection
+        title="Phim lẻ đặc sắc"
+        movies={phimLe?.data?.items || []}
+        link="/list/phim-le"
+        loading={loading}
+      />
+      <MovieSection
+        title="Phim bộ đang chiếu"
+        movies={phimBo?.data?.items || []}
+        link="/list/phim-bo"
+        loading={loading}
+      />
+      <MovieSection
+        title="Hoạt hình & Anime"
+        movies={hoatHinh?.data?.items || []}
+        link="/list/hoat-hinh"
+        loading={loading}
+      />
+      <MovieSection
+        title="TV Shows"
+        movies={tvShows?.data?.items || []}
+        link="/list/tv-shows"
+        loading={loading}
+      />
     </>
-    )
+  );
 }
 
 export default Home;

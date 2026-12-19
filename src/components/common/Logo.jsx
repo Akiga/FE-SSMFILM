@@ -3,24 +3,20 @@ import logo from "../../assets/img/logo.png";
 
 export default function Logo() {
   return (
-    <Link
-      to="/"
-      className="flex items-center gap-3 select-none"
-    >
+    <Link to="/" className="group flex shrink-0 items-center gap-2.5 select-none">
       <img
         src={logo}
         alt="SSM Phim"
-        className="h-11 w-11 object-contain"
+        className="h-9 w-9 object-contain transition-transform duration-300 group-hover:scale-105"
       />
 
-      <div className="hidden sm:block">
-        <h1 className="text-xl font-bold text-blue-500">
-          SSM Phim
-        </h1>
-
-        <p className="text-xs text-gray-400">
-          Xem phim chất lượng cao
-        </p>
+      <div className="hidden whitespace-nowrap sm:block">
+        <span className="block font-display text-[17px] font-extrabold leading-none tracking-tight text-white">
+          SSM <span className="text-cinema-gold">PHIM</span>
+        </span>
+        <span className="mt-0.5 block text-[9px] font-medium uppercase tracking-[0.22em] text-neutral-400">
+          Cinema Online
+        </span>
       </div>
     </Link>
   );

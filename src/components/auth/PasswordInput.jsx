@@ -6,6 +6,7 @@ export default function PasswordInput({
   value,
   onChange,
   placeholder,
+  autoComplete,
 }) {
   const [show, setShow] = useState(false);
 
@@ -16,16 +17,18 @@ export default function PasswordInput({
         name={name}
         value={value}
         onChange={onChange}
+        autoComplete={autoComplete}
         placeholder={placeholder}
-        className="w-full rounded-lg border border-slate-700 bg-slate-800 px-4 py-3 pr-12 text-white outline-none transition focus:border-blue-500"
+        className="w-full rounded-xl border border-white/10 bg-[#13151d] px-4 py-3 pr-12 text-sm text-white outline-none transition placeholder:text-neutral-500 focus:border-cinema-gold/60 focus:ring-2 focus:ring-cinema-gold/15"
       />
 
       <button
         type="button"
-        onClick={() => setShow(!show)}
-        className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400"
+        onClick={() => setShow((prev) => !prev)}
+        aria-label={show ? "Ẩn mật khẩu" : "Hiện mật khẩu"}
+        className="absolute right-3.5 top-1/2 -translate-y-1/2 text-neutral-400 transition hover:text-cinema-gold"
       >
-        {show ? <EyeOff size={20} /> : <Eye size={20} />}
+        {show ? <EyeOff size={18} /> : <Eye size={18} />}
       </button>
     </div>
   );

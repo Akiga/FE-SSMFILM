@@ -2,62 +2,51 @@ import { Link } from "react-router-dom";
 import { Clapperboard, Home, ArrowLeft } from "lucide-react";
 
 const NotFound = () => {
-    return (
-        <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-slate-950 px-6">
+  return (
+    <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#070709] px-6">
+      <div className="pointer-events-none absolute inset-0">
+        <div className="absolute left-1/2 top-1/2 h-[620px] w-[620px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-cinema-gold/[0.07] blur-3xl" />
+      </div>
 
-            {/* Background */}
-            <div className="absolute inset-0">
-                <div className="absolute left-1/2 top-1/2 h-[700px] w-[700px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-blue-600/10 blur-3xl" />
-                <div className="absolute -left-32 top-20 h-80 w-80 rounded-full bg-cyan-500/10 blur-3xl" />
-                <div className="absolute bottom-0 right-0 h-80 w-80 rounded-full bg-indigo-500/10 blur-3xl" />
-            </div>
+      <div className="relative z-10 max-w-2xl text-center">
+        <div className="mx-auto mb-7 flex h-20 w-20 items-center justify-center rounded-full border border-cinema-gold/30 bg-cinema-gold/10">
+          <Clapperboard size={36} className="text-cinema-gold" />
+        </div>
 
-            <div className="relative z-10 max-w-3xl text-center">
+        <h1 className="font-display bg-gradient-to-b from-cinema-gold-bright to-cinema-gold/40 bg-clip-text text-8xl font-extrabold tracking-tight text-transparent md:text-9xl">
+          404
+        </h1>
 
-                <div className="mx-auto mb-8 flex h-24 w-24 items-center justify-center rounded-full border border-blue-500/30 bg-blue-500/10">
-                    <Clapperboard
-                        size={42}
-                        className="text-blue-400"
-                    />
-                </div>
+        <h2 className="mt-5 font-display text-2xl font-bold text-white sm:text-3xl">
+          Cảnh quay này không tồn tại
+        </h2>
 
-                <h1 className="bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-8xl font-extrabold text-transparent md:text-9xl">
-                    404
-                </h1>
+        <p className="mx-auto mt-4 max-w-md text-sm leading-7 text-neutral-400 sm:text-base">
+          Đường dẫn có thể đã thay đổi hoặc bộ phim đã được gỡ khỏi thư viện.
+          Quay lại trang chủ để tiếp tục khám phá.
+        </p>
 
-                <h2 className="mt-6 text-3xl font-bold text-white">
-                    Oops! Bộ phim bạn đang tìm kiếm đã biến mất.
-                </h2>
+        <div className="mt-9 flex flex-wrap justify-center gap-3">
+          <button
+            type="button"
+            onClick={() => window.history.back()}
+            className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-6 py-3 text-sm font-semibold text-white transition hover:border-white/30 hover:bg-white/[0.12]"
+          >
+            <ArrowLeft size={16} />
+            Quay lại
+          </button>
 
-                <p className="mx-auto mt-5 max-w-xl text-lg leading-8 text-slate-400">
-                    Có thể liên kết đã bị thay đổi, nội dung đã bị xóa
-                    hoặc bạn đã nhập sai địa chỉ.
-                    Hãy quay về trang chủ để tiếp tục khám phá những bộ phim hấp dẫn.
-                </p>
-
-                <div className="mt-10 flex flex-wrap justify-center gap-4">
-
-                    <button
-                        onClick={() => window.history.back()}
-                        className="flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900 px-6 py-3 text-white transition hover:border-blue-500 hover:bg-slate-800"
-                    >
-                        <ArrowLeft size={18} />
-                        Quay lại
-                    </button>
-
-                    <Link
-                        to="/"
-                        className="flex items-center gap-2 rounded-xl bg-blue-600 px-6 py-3 font-medium text-white transition hover:bg-blue-700"
-                    >
-                        <Home size={18} />
-                        Trang chủ
-                    </Link>
-
-                </div>
-
-            </div>
-        </main>
-    );
+          <Link
+            to="/"
+            className="inline-flex items-center gap-2 rounded-full bg-cinema-gold px-6 py-3 text-sm font-bold text-[#070709] transition hover:bg-cinema-gold-bright"
+          >
+            <Home size={16} />
+            Trang chủ
+          </Link>
+        </div>
+      </div>
+    </main>
+  );
 };
 
 export default NotFound;

@@ -33,10 +33,10 @@ jobs:
           else
             echo "iOS platform already exists"
           fi
-      
+
       - name: Sync Capacitor
         run: npx cap sync ios
-      
+
       - name: Verify iOS project
         run: |
           echo "Checking generated iOS files..."

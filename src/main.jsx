@@ -14,11 +14,25 @@ createRoot(document.getElementById("root")).render(
         position="top-right"
         reverseOrder={false}
         toastOptions={{
-          duration: 2500,
+          duration: 2800,
           style: {
-            background: "#0f172a",
-            color: "#fff",
-            border: "1px solid #334155",
+            background: "rgba(19, 21, 29, 0.96)",
+            color: "#f4f4f6",
+            border: "1px solid rgba(255, 255, 255, 0.1)",
+            backdropFilter: "blur(12px)",
+            fontSize: "14px",
+          },
+          success: {
+            iconTheme: {
+              primary: "#e5b95c",
+              secondary: "#070709",
+            },
+          },
+          error: {
+            iconTheme: {
+              primary: "#f43f5e",
+              secondary: "#fff",
+            },
           },
         }}
       />

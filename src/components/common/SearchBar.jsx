@@ -12,28 +12,17 @@ export default function SearchBar({
 
   const handleSearch = () => {
     const value = keyword.trim();
-
     if (!value) return;
-
     navigate(`/search?keyword=${encodeURIComponent(value)}`);
-
     setKeyword("");
-
-    // Báo cho Header biết search đã hoàn thành
     onSearch?.();
   };
 
   return (
-    <div
-      className={
-        mobile
-          ? "relative flex-1"
-          : "relative w-72"
-      }
-    >
+    <div className={mobile ? "relative flex-1" : "relative w-52 2xl:w-64"}>
       <Search
-        size={18}
-        className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"
+        size={15}
+        className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-neutral-400"
       />
 
       <input
@@ -46,43 +35,18 @@ export default function SearchBar({
             handleSearch();
           }
         }}
-        placeholder="Tìm kiếm phim..."
-        className="
-          w-full
-          rounded-full
-          bg-slate-800
-          border
-          border-slate-700
-          py-2.5
-          pl-11
-          pr-10
-          text-sm
-          text-white
-          outline-none
-          transition
-          duration-300
-          placeholder:text-gray-500
-          focus:border-blue-500
-          focus:ring-2
-          focus:ring-blue-500/30
-        "
+        placeholder="Tìm phim, đạo diễn..."
+        className="w-full rounded-full border border-white/10 bg-white/[0.06] py-1.5 pl-9 pr-8 text-[13px] text-white backdrop-blur-md outline-none transition duration-300 placeholder:text-neutral-500 focus:border-cinema-gold/60 focus:bg-white/[0.1] focus:ring-2 focus:ring-cinema-gold/15"
       />
 
       {keyword && (
         <button
           type="button"
           onClick={() => setKeyword("")}
-          className="
-            absolute
-            right-3
-            top-1/2
-            -translate-y-1/2
-          "
+          aria-label="Xóa từ khóa"
+          className="absolute right-3 top-1/2 -translate-y-1/2 text-neutral-400 transition hover:text-white"
         >
-          <X
-            size={18}
-            className="text-gray-400 hover:text-white"
-          />
+          <X size={16} />
         </button>
       )}
     </div>
